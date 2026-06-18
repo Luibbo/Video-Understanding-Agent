@@ -1,0 +1,39 @@
+[project]
+name = "video-understanding-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "gradio>=6.15.2",
+    "ipykernel>=7.2.0",
+    "matplotlib>=3.10.9",
+    "opencv-python>=4.13.0.92",
+    "torch>=2.12.0",
+    "torchvision>=0.27.0",
+    "sam-2",
+    "transformers>=5.10.2",
+    "accelerate>=1.13.0",
+    "bitsandbytes>=0.49.2",
+    "qwen-vl-utils>=0.0.14",
+    "ipywidgets>=8.1.8",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+sam-2 = { path = "C:/Users/loq/Documents/sam2", editable = true }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
